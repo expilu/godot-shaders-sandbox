@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://ddsiyhc7oslwb" path="res://PavingStones152_2K-JPG_Color.jpg" id="4_rjrbw"]
 [ext_resource type="Texture2D" uid="uid://cr7fk581uq21h" path="res://Grass001_2K-JPG_Color.jpg" id="5_rjrbw"]
 [ext_resource type="Texture2D" uid="uid://d3knak1x3ack6" path="res://PavingStones086_1K-JPG_Color.jpg" id="6_ypj6x"]
+[ext_resource type="Shader" uid="uid://y02y5caevbh7" path="res://scrolling_texture.gdshader" id="7_44b12"]
+[ext_resource type="Texture2D" uid="uid://cgln3y1gaabig" path="res://icon.svg" id="8_0fpt2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xiqnu"]
 render_priority = 0
@@ -55,6 +57,34 @@ shader_parameter/base_texture = ExtResource("6_ypj6x")
 
 [sub_resource type="BoxMesh" id="BoxMesh_0fpt2"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0fpt2"]
+render_priority = 0
+shader = ExtResource("7_44b12")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/base_texture = ExtResource("4_rjrbw")
+shader_parameter/scroll_speed = 0.362000017195
+
+[sub_resource type="BoxMesh" id="BoxMesh_igx0j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_igx0j"]
+render_priority = 0
+shader = ExtResource("7_44b12")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/base_texture = ExtResource("8_0fpt2")
+shader_parameter/scroll_speed = 0.2190000104025
+
+[sub_resource type="SphereMesh" id="SphereMesh_44b12"]
+material = SubResource("ShaderMaterial_igx0j")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ai2o8"]
+render_priority = 0
+shader = ExtResource("7_44b12")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/base_texture = ExtResource("4_rjrbw")
+shader_parameter/scroll_speed = 0.0430000020425
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tctsc"]
+
 [node name="Node3D" type="Node3D" unique_id=1692734170]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1158669806]
@@ -95,3 +125,17 @@ mesh = SubResource("BoxMesh_44b12")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.177218, 0, -1.7548636)
 material_override = SubResource("ShaderMaterial_44b12")
 mesh = SubResource("BoxMesh_0fpt2")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="." unique_id=1564287428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8368987, 0, -1.322228)
+material_override = SubResource("ShaderMaterial_0fpt2")
+mesh = SubResource("BoxMesh_igx0j")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="." unique_id=1579839889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6473863, 0, -2.6564553)
+mesh = SubResource("SphereMesh_44b12")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="." unique_id=247109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7603638, 0, -2.9717176)
+material_override = SubResource("ShaderMaterial_ai2o8")
+mesh = SubResource("CylinderMesh_tctsc")
