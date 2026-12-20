@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dxutsjp1n182u"]
 
 [ext_resource type="Shader" uid="uid://s1ahfjxn85l0" path="res://hello_world.gdshader" id="1_3h184"]
+[ext_resource type="Shader" uid="uid://dfq3hkrxujk4s" path="res://albedo.gdshader" id="2_cojph"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xiqnu"]
 render_priority = 0
@@ -8,8 +9,35 @@ shader = ExtResource("1_3h184")
 
 [sub_resource type="SphereMesh" id="SphereMesh_f7i0s"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cojph"]
+render_priority = 0
+shader = ExtResource("2_cojph")
+shader_parameter/base_color = Color(1, 0.26670623, 0.44006044, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_3h184"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p7lbm"]
+render_priority = 0
+shader = ExtResource("2_cojph")
+shader_parameter/base_color = Color(0.19301027, 1, 0.14400524, 1)
+
 [node name="Node3D" type="Node3D" unique_id=1692734170]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1158669806]
 material_override = SubResource("ShaderMaterial_xiqnu")
 mesh = SubResource("SphereMesh_f7i0s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1940825650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3637398, 0, 0)
+material_override = SubResource("ShaderMaterial_cojph")
+mesh = SubResource("SphereMesh_3h184")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=45766561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.962899, 0.03778577, 0.17876208)
+material_override = SubResource("ShaderMaterial_cojph")
+mesh = SubResource("SphereMesh_3h184")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=791620191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6142807, 0.21411908, 0.31466377)
+material_override = SubResource("ShaderMaterial_p7lbm")
+mesh = SubResource("SphereMesh_3h184")
