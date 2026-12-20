@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dxutsjp1n182u"]
+
+[ext_resource type="Shader" uid="uid://s1ahfjxn85l0" path="res://hello_world.gdshader" id="1_3h184"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xiqnu"]
+render_priority = 0
+shader = ExtResource("1_3h184")
+
+[sub_resource type="SphereMesh" id="SphereMesh_f7i0s"]
+
+[node name="Node3D" type="Node3D" unique_id=1692734170]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1158669806]
+material_override = SubResource("ShaderMaterial_xiqnu")
+mesh = SubResource("SphereMesh_f7i0s")
