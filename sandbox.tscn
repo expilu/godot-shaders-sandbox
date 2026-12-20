@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://d3knak1x3ack6" path="res://PavingStones086_1K-JPG_Color.jpg" id="6_ypj6x"]
 [ext_resource type="Shader" uid="uid://y02y5caevbh7" path="res://scrolling_texture.gdshader" id="7_44b12"]
 [ext_resource type="Texture2D" uid="uid://cgln3y1gaabig" path="res://icon.svg" id="8_0fpt2"]
+[ext_resource type="Shader" uid="uid://dimnhecr32hmk" path="res://rotated_texture.gdshader" id="9_igx0j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xiqnu"]
 render_priority = 0
@@ -85,6 +86,16 @@ shader_parameter/scroll_speed = 0.0430000020425
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_tctsc"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tctsc"]
+render_priority = 0
+shader = ExtResource("9_igx0j")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/base_texture = ExtResource("5_rjrbw")
+shader_parameter/rotation_radians = 0.0
+shader_parameter/rotation_center = Vector2(0.5, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ai2o8"]
+
 [node name="Node3D" type="Node3D" unique_id=1692734170]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1158669806]
@@ -139,3 +150,8 @@ mesh = SubResource("SphereMesh_44b12")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7603638, 0, -2.9717176)
 material_override = SubResource("ShaderMaterial_ai2o8")
 mesh = SubResource("CylinderMesh_tctsc")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="." unique_id=565922056]
+transform = Transform3D(1, 0, 0, 0, 0.6756431, -0.73722893, 0, 0.73722893, 0.6756431, -0.103007495, -0.018568277, -1.4419578)
+material_override = SubResource("ShaderMaterial_tctsc")
+mesh = SubResource("BoxMesh_ai2o8")
