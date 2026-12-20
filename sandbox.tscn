@@ -2,6 +2,10 @@
 
 [ext_resource type="Shader" uid="uid://s1ahfjxn85l0" path="res://hello_world.gdshader" id="1_3h184"]
 [ext_resource type="Shader" uid="uid://dfq3hkrxujk4s" path="res://albedo.gdshader" id="2_cojph"]
+[ext_resource type="Shader" uid="uid://dt581eey8jymj" path="res://basic_texture.gdshader" id="3_rvmsc"]
+[ext_resource type="Texture2D" uid="uid://ddsiyhc7oslwb" path="res://PavingStones152_2K-JPG_Color.jpg" id="4_rjrbw"]
+[ext_resource type="Texture2D" uid="uid://cr7fk581uq21h" path="res://Grass001_2K-JPG_Color.jpg" id="5_rjrbw"]
+[ext_resource type="Texture2D" uid="uid://d3knak1x3ack6" path="res://PavingStones086_1K-JPG_Color.jpg" id="6_ypj6x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xiqnu"]
 render_priority = 0
@@ -20,6 +24,36 @@ shader_parameter/base_color = Color(1, 0.26670623, 0.44006044, 1)
 render_priority = 0
 shader = ExtResource("2_cojph")
 shader_parameter/base_color = Color(0.19301027, 1, 0.14400524, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rvmsc"]
+render_priority = 0
+shader = ExtResource("3_rvmsc")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/base_texture = ExtResource("4_rjrbw")
+
+[sub_resource type="BoxMesh" id="BoxMesh_ypj6x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ypj6x"]
+render_priority = 0
+shader = ExtResource("3_rvmsc")
+shader_parameter/base_color = Color(1, 0.8506281, 0, 1)
+shader_parameter/base_texture = ExtResource("4_rjrbw")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rjrbw"]
+render_priority = 0
+shader = ExtResource("3_rvmsc")
+shader_parameter/base_color = Color(0.9609375, 1, 0.921875, 1)
+shader_parameter/base_texture = ExtResource("5_rjrbw")
+
+[sub_resource type="BoxMesh" id="BoxMesh_44b12"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_44b12"]
+render_priority = 0
+shader = ExtResource("3_rvmsc")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/base_texture = ExtResource("6_ypj6x")
+
+[sub_resource type="BoxMesh" id="BoxMesh_0fpt2"]
 
 [node name="Node3D" type="Node3D" unique_id=1692734170]
 
@@ -41,3 +75,23 @@ mesh = SubResource("SphereMesh_3h184")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6142807, 0.21411908, 0.31466377)
 material_override = SubResource("ShaderMaterial_p7lbm")
 mesh = SubResource("SphereMesh_3h184")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1852809961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7459786, 0.42473495, -0.36043668)
+material_override = SubResource("ShaderMaterial_rvmsc")
+mesh = SubResource("BoxMesh_ypj6x")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=2013677854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7459786, 1.886765, -0.36043668)
+material_override = SubResource("ShaderMaterial_ypj6x")
+mesh = SubResource("BoxMesh_ypj6x")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1486862547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.158267, 0, 0)
+material_override = SubResource("ShaderMaterial_rjrbw")
+mesh = SubResource("BoxMesh_44b12")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="." unique_id=45747498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.177218, 0, -1.7548636)
+material_override = SubResource("ShaderMaterial_44b12")
+mesh = SubResource("BoxMesh_0fpt2")
