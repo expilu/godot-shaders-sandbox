@@ -9,6 +9,7 @@
 [ext_resource type="Shader" uid="uid://y02y5caevbh7" path="res://scrolling_texture.gdshader" id="7_44b12"]
 [ext_resource type="Texture2D" uid="uid://cgln3y1gaabig" path="res://icon.svg" id="8_0fpt2"]
 [ext_resource type="Shader" uid="uid://dimnhecr32hmk" path="res://rotated_texture.gdshader" id="9_igx0j"]
+[ext_resource type="Shader" uid="uid://bv1wexlhr3f8l" path="res://vertex_waves.gdshader" id="10_tctsc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xiqnu"]
 render_priority = 0
@@ -96,6 +97,31 @@ shader_parameter/rotation_center = Vector2(0.5, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ai2o8"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxwqe"]
+render_priority = 0
+shader = ExtResource("10_tctsc")
+shader_parameter/base_color = Color(0.21176471, 1, 1, 1)
+shader_parameter/wave_speed = 0.12800000608
+shader_parameter/wave_height = 0.1850000087875
+shader_parameter/wave_scale = 2.2770001081575
+shader_parameter/wave_darkening = 0.51600002451
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_im25g"]
+subdivide_width = 20
+subdivide_depth = 20
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_luwg1"]
+render_priority = 0
+shader = ExtResource("10_tctsc")
+shader_parameter/base_color = Color(1, 1, 1, 1)
+shader_parameter/base_texture = ExtResource("4_rjrbw")
+shader_parameter/wave_speed = 0.5
+shader_parameter/wave_height = 0.1
+shader_parameter/wave_scale = 1.0
+shader_parameter/wave_darkening = 0.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_tctsc"]
+
 [node name="Node3D" type="Node3D" unique_id=1692734170]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1158669806]
@@ -155,3 +181,18 @@ mesh = SubResource("CylinderMesh_tctsc")
 transform = Transform3D(1, 0, 0, 0, 0.6756431, -0.73722893, 0, 0.73722893, 0.6756431, -0.103007495, -0.018568277, -1.4419578)
 material_override = SubResource("ShaderMaterial_tctsc")
 mesh = SubResource("BoxMesh_ai2o8")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="." unique_id=1096914754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76462233, -5.9604645e-08, -3.3627176)
+material_override = SubResource("ShaderMaterial_oxwqe")
+mesh = SubResource("PlaneMesh_im25g")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="." unique_id=848572866]
+transform = Transform3D(-0.22542466, 0.9742606, 0, -0.9742606, -0.22542466, 0, 0, 0, 1, -4.5661016, -5.9604645e-08, -3.604391)
+material_override = SubResource("ShaderMaterial_oxwqe")
+mesh = SubResource("PlaneMesh_im25g")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="." unique_id=856194705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.286973, 0, -2.5438824)
+material_override = SubResource("ShaderMaterial_luwg1")
+mesh = SubResource("CapsuleMesh_tctsc")
